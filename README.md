@@ -4,6 +4,20 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 ## Available Scripts
 
+## API URL configuration
+
+Set `REACT_APP_API_BASE_URL` to the API origin before starting or building the app. For a same-origin API behind Nginx, set it to `https://www.harshuhere.dev`; leave it empty to use relative URLs. Create React App embeds this value at build time, so rebuild and redeploy after changing it.
+
+## Authentication encryption
+
+The login and registration forms encrypt the password with RSA-OAEP using the backend public key before sending the request. Configure the PEM-encoded public key before starting or building the app:
+
+```env
+REACT_APP_AUTH_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"
+```
+
+The backend must decrypt the `password` request value with the matching private key before validating or storing it. Keep the private key on the backend only.
+
 In the project directory, you can run:
 
 ### `npm start`

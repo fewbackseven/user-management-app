@@ -1,22 +1,10 @@
-import { useNavigate } from 'react-router-dom';
-import { logout } from '../api/auth';
-import { getRefreshToken, clearTokens } from '../utils/token';
+import { useAuth } from '../auth/AuthProvider';
 
 export default function LogoutButton() {
-  const navigate = useNavigate();
+  const { clearAuth } = useAuth();
 
   const handleLogout = async () => {
-    const refreshToken = getRefreshToken();
-    try {
-      if (refreshToken) {
-        await logout({ refreshToken });
-      }
-    } catch (err) {
-      console.error('Logout failed:', err);
-    } finally {
-      clearTokens();
-      navigate('/login');
-    }
+    await clearAuth();
   };
 
   return <button onClick={handleLogout}>Logout</button>;

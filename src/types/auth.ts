@@ -11,15 +11,9 @@ export interface LoginRequest {
 
 export interface AuthResponse {
   accessToken?: string;
-  expiresAtUtc: string;
-  refreshToken?: string;
-  refreshExpiresAtUtc?: string;
+  expiresAtUtc?: string;
 }
 
-export interface RefreshRequest {
-  refreshToken: string;
-}
+export interface RefreshRequest {}
 
-export interface LogoutRequest {
-  refreshToken?: string;
-}
+export interface LogoutRequest {}
