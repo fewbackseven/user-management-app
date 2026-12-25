@@ -1,9 +1,10 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import App from './App';
+import { BrowserRouter } from 'react-router-dom';
+import Landing from './pages/Landing';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('renders the beauty storefront landing page', () => {
+  render(<BrowserRouter><Landing /></BrowserRouter>);
+  expect(screen.getByRole('heading', { name: /beauty that feels like you/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /shop by category/i })).toBeInTheDocument();
 });

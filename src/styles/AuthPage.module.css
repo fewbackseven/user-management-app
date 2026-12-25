@@ -1,0 +1,206 @@
+.authMain {
+  max-width: 1320px;
+  min-height: 620px;
+  margin: 0 auto;
+  padding: 48px 38px 76px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr);
+  align-items: stretch;
+  background: #f3eee8;
+}
+
+.imagePanel {
+  position: relative;
+  min-height: 510px;
+  overflow: hidden;
+  background: #d6806c;
+  color: #fff;
+}
+
+.imagePanel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.imagePanel::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(0deg, rgba(37, 29, 24, .72), rgba(37, 29, 24, .04) 78%);
+}
+
+.imageCopy {
+  position: absolute;
+  z-index: 1;
+  right: 36px;
+  bottom: 38px;
+  left: 36px;
+}
+
+.imageKicker,
+.formKicker {
+  display: block;
+  margin-bottom: 14px;
+  color: #f5b4a4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.imageCopy h1 {
+  max-width: 460px;
+  margin: 0;
+  font: 500 48px/1.02 'Playfair Display', serif;
+}
+
+.imageCopy h1 em {
+  color: #f8c1b3;
+  font-weight: 500;
+}
+
+.imageCopy p {
+  max-width: 340px;
+  margin: 15px 0 0;
+  color: #fff0ec;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px clamp(28px, 5vw, 72px);
+  background: #fbfaf8;
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 390px;
+  color: #24211f;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.formKicker {
+  margin-bottom: 10px;
+  color: #e5654b;
+}
+
+.formContainer h2 {
+  margin: 0 0 8px;
+  font: 500 38px/1.1 'Playfair Display', serif;
+}
+
+.formIntro {
+  margin: 0 0 28px;
+  color: #77716c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.field {
+  display: block;
+  margin-bottom: 18px;
+  color: #4f4945;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  padding: 0 13px;
+  border: 1px solid #d8d0c8;
+  border-radius: 0;
+  outline: none;
+  background: #fff;
+  color: #24211f;
+  font: 14px 'DM Sans', sans-serif;
+}
+
+.field input:focus {
+  border-color: #e5654b;
+  box-shadow: 0 0 0 2px rgba(229, 101, 75, .13);
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  border: 0;
+  background: #24211f;
+  color: #fff;
+  cursor: pointer;
+  font: 700 10px 'DM Sans', sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: background .2s ease;
+}
+
+.submitButton:hover {
+  background: #e5654b;
+}
+
+.switchButton {
+  width: 100%;
+  margin-top: 17px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: #77716c;
+  cursor: pointer;
+  font: 12px 'DM Sans', sans-serif;
+}
+
+.switchButton strong {
+  color: #c9513c;
+}
+
+.error {
+  margin: 16px 0 0;
+  padding: 11px 13px;
+  border-left: 2px solid #c9513c;
+  background: #fff0ec;
+  color: #8f3528;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+@media (max-width: 760px) {
+  .authMain {
+    min-height: 0;
+    padding: 24px 18px 48px;
+    grid-template-columns: 1fr;
+  }
+
+  .imagePanel {
+    min-height: 260px;
+  }
+
+  .imageCopy {
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+  }
+
+  .imageCopy h1 {
+    font-size: 36px;
+  }
+
+  .imageCopy p {
+    margin-top: 9px;
+  }
+
+  .formPanel {
+    padding: 34px 24px 38px;
+  }
+}
