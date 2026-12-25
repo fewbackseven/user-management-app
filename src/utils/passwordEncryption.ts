@@ -2,11 +2,19 @@ const publicKeyEnvironmentVariable = 'REACT_APP_AUTH_PUBLIC_KEY';
 
 const pemToDer = (pem: string) => {
   const base64 = pem
-    .replace(/\\n/g, '\n')
-    .replace('-----BEGIN PUBLIC KEY-----', '')
-    .replace('-----END PUBLIC KEY-----', '')
-    .replace(/\s/g, '');
-  const binary = window.atob(base64);
+    .replace(/\\n/g, "\n") // Convert literal \n sequences to line breaks, if present
+    .replace(/-----BEGIN PUBLIC KEY-----|-----END PUBLIC KEY-----/g, "")
+    .replace(/\s/g, "");
+
+  
+  const invalidChars = [...new Set(base64.match(/[^A-Za-z0-9+/=]/g) ?? [])];
+  console.log({
+    hasBegin: pem.includes("-----BEGIN PUBLIC KEY-----"),
+    hasEnd: pem.includes("-----END PUBLIC KEY-----"),
+    base64Length: base64.length,
+    invalidChars,
+  });
+  const binary = atob(base64);
   return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 };
 
